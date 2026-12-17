@@ -1,0 +1,46 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool isSafe(int vertex, int col, vector<int> adj[], vector<int> &color) {
+    for (auto it : adj[vertex]) {
+        if (color[it] != -1 && col == color[it])
+            return false;
+    }
+    return true;
+}
+
+bool canColor(int vertex, int m, vector<int> adj[], vector<int> &color) {
+    if (vertex == color.size())
+        return true;
+
+    for (int i = 0; i < m; i++) {
+        if (isSafe(vertex, i, adj, color)) {
+            color[vertex] = i; 
+            if (canColor(vertex + 1, m, adj, color))
+                return true; 
+            color[vertex] = -1; 
+        }
+    }
+    
+    return false; 
+}
+
+bool graphColoring(int v, vector<vector<int>> &edges, int m) {
+    vector<int> adj[v];
+
+    for (auto it : edges) {
+        adj[it[0]].push_back(it[1]);
+        adj[it[1]].push_back(it[0]); 
+    }
+
+    vector<int> color(v, -1); 
+    return canColor(0, m, adj, color);
+}
+
+int main() {
+    int V = 4; 
+    vector<vector<int>> edges = {{0, 1}, {0, 2},{0,3}, {1, 3}, {2, 3}}; 
+    int m = 3; 
+    cout << (graphColoring(V, edges, m) ? "true" : "false") << endl;
+    return 0;
+}

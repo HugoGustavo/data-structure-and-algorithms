@@ -23,4 +23,12 @@ The Python script only needs Python 3:
 python3 math-pattern-recursion/sort-col.py
 ```
 
-Some problems appear in more than one directory, solved with a different technique in each.
+Some problems appear in more than one directory, such as two sum in [`hashing`](hashing/two-sum.cpp) and [`two-pointer`](two-pointer/two-sum.cpp).
+
+## Known issues
+
+These files do not compile yet because of typos:
+
+- [`dynamic-programming/largest-divisiblle-subset-array.cpp`](dynamic-programming/largest-divisiblle-subset-array.cpp)
+- [`prefix-sum/find-largest-subarray-with-0-sum.cpp`](prefix-sum/find-largest-subarray-with-0-sum.cpp)
+- [`sliding-window/subarray-m-odd.cpp`](sliding-window/subarray-m-odd.cpp)

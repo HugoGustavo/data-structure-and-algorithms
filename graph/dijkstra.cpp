@@ -21,7 +21,6 @@ vector<int> dijkstra(vector<vector<vector<int>>>& adj, int src){
         for(auto& x : adj[u]){
             int v = x[0];
             int weight = x[1];
-
             if( distance[v] > d + weight ){
                 distance[v] = d + weight;
                 pq.push({ distance[v], v});

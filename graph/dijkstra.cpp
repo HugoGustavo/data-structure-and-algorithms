@@ -1,0 +1,57 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+
+vector<int> dijkstra(vector<vector<vector<int>>>& adj, int src){
+    int v = adj.size();
+    priority_queue<vector<int>, vector<vector<int>>, greater<vector<int>>> pq;
+    vector<int> distance(v, INT_MAX);
+
+    pq.push({ 0, src });
+    distance[src] = 0;
+
+    while( ! pq.empty() ){
+        int d = pq.top()[0];
+        int u = pq.top()[1];
+        pq.pop();
+
+        if( d > distance[u] ) continue;
+
+        for(auto& x : adj[u]){
+            int v = x[0];
+            int weight = x[1];
+
+            if( distance[v] > d + weight ){
+                distance[v] = d + weight;
+                pq.push({ distance[v], v});
+            }
+        }
+    }
+    return distance;
+}
+
+int main()
+{
+    vector<vector<vector<int>>> adj = {
+        {{1, 4}, {2, 8}},
+        {{0, 4}, {4, 6}, {2, 3}},
+        {{0, 8}, {3, 2}, {1, 3}},
+        {{2, 2}, {4, 10}},
+        {{1, 6}, {3, 10}}
+    };
+
+    int src = 0;
+
+    vector<int> dist = dijkstra(adj, src);
+
+    cout << "[";
+    for (int i = 0; i < dist.size(); i++){
+        cout << dist[i];
+        if (i < dist.size() - 1)
+            cout << ", ";
+    }
+    cout << "]" << endl;
+
+    return 0;
+}
